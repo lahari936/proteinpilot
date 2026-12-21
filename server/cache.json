@@ -1,0 +1,164 @@
+{
+ "[\"chicken dum biryani\",\"hyderabad biryani point\",\"\"]": {
+  "calories_min": 600,
+  "calories_max": 850,
+  "protein_min_g": 25,
+  "protein_max_g": 40,
+  "confidence": "medium",
+  "reasoning": "Standard restaurant chicken biryani portion with basmati rice, chicken, and oil or ghee.",
+  "source": "llm"
+ },
+ "[\"mystery special thali\",\"x\",\"\"]": {
+  "calories_min": 700,
+  "calories_max": 1200,
+  "protein_min_g": 15,
+  "protein_max_g": 35,
+  "confidence": "low",
+  "reasoning": "Thalis contain an unpredictable assortment of multiple dishes with unknown portions.",
+  "source": "llm"
+ },
+ "[\"paneer butter masala\",\"punjabi rasoi\",\"\"]": {
+  "calories_min": 400,
+  "calories_max": 650,
+  "protein_min_g": 12,
+  "protein_max_g": 20,
+  "confidence": "medium",
+  "reasoning": "Paneer butter masala is rich in butter and cream with moderate paneer content.",
+  "source": "llm"
+ },
+ "[\"dal tadka with 3 roti\",\"punjabi rasoi\",\"\"]": {
+  "calories_min": 500,
+  "calories_max": 700,
+  "protein_min_g": 16,
+  "protein_max_g": 24,
+  "confidence": "medium",
+  "reasoning": "Standard combo of lentil curry with three flatbreads providing moderate calories and protein.",
+  "source": "llm"
+ },
+ "[\"boiled eggs (4 pcs)\",\"egg story\",\"\"]": {
+  "calories_min": 280,
+  "calories_max": 320,
+  "protein_min_g": 24,
+  "protein_max_g": 28,
+  "confidence": "high",
+  "reasoning": "Four standard boiled eggs have a well-defined and consistent nutritional profile.",
+  "source": "llm"
+ },
+ "[\"soya chaap tikka\",\"punjabi rasoi\",\"\"]": {
+  "calories_min": 250,
+  "calories_max": 380,
+  "protein_min_g": 15,
+  "protein_max_g": 25,
+  "confidence": "medium",
+  "reasoning": "Soya chaap is high in plant protein and typically cooked with yogurt and spices in a tandoor.",
+  "source": "llm"
+ },
+ "[\"double egg roll\",\"egg story\",\"\"]": {
+  "calories_min": 350,
+  "calories_max": 500,
+  "protein_min_g": 12,
+  "protein_max_g": 20,
+  "confidence": "medium",
+  "reasoning": "Standard double egg roll with paratha and oil or butter.",
+  "source": "llm"
+ },
+ "[\"paneer protein bowl\",\"green bowl kitchen\",\"\"]": {
+  "calories_min": 400,
+  "calories_max": 600,
+  "protein_min_g": 20,
+  "protein_max_g": 35,
+  "confidence": "medium",
+  "reasoning": "Paneer bowls typically contain grains and cheese, providing moderate protein and calories.",
+  "source": "llm"
+ },
+ "[\"veg biryani\",\"hyderabad biryani point\",\"\"]": {
+  "calories_min": 400,
+  "calories_max": 600,
+  "protein_min_g": 8,
+  "protein_max_g": 14,
+  "confidence": "medium",
+  "reasoning": "Veg biryani contains rice, vegetables, and oil or ghee, with moderate protein from veggies and cashews.",
+  "source": "llm"
+ },
+ "[\"masala dosa\",\"punjabi rasoi\",\"\"]": {
+  "calories_min": 350,
+  "calories_max": 500,
+  "protein_min_g": 6,
+  "protein_max_g": 10,
+  "confidence": "medium",
+  "reasoning": "Standard potato-stuffed dosa with oil or ghee.",
+  "source": "llm"
+ },
+ "[\"idli (4 pcs)\",\"campus tiffins\",\"\"]": {
+  "calories_min": 240,
+  "calories_max": 320,
+  "protein_min_g": 6,
+  "protein_max_g": 10,
+  "confidence": "high",
+  "reasoning": "Standard portion of four idlis made from fermented rice and lentil batter.",
+  "source": "llm"
+ },
+ "[\"sprouts chaat\",\"egg story\",\"\"]": {
+  "calories_min": 150,
+  "calories_max": 250,
+  "protein_min_g": 6,
+  "protein_max_g": 12,
+  "confidence": "medium",
+  "reasoning": "Sprouts chaat is generally made with boiled sprouts, onions, tomatoes, and spices, making it a light and moderately protein-rich snack.",
+  "source": "llm"
+ },
+ "[\"curd rice\",\"punjabi rasoi\",\"\"]": {
+  "calories_min": 250,
+  "calories_max": 400,
+  "protein_min_g": 6,
+  "protein_max_g": 10,
+  "confidence": "medium",
+  "reasoning": "Curd rice combines cooked rice, yogurt, and tempering, yielding moderate calories and protein.",
+  "source": "llm"
+ },
+ "[\"pesarattu upma\",\"campus tiffins\",\"\"]": {
+  "calories_min": 350,
+  "calories_max": 500,
+  "protein_min_g": 10,
+  "protein_max_g": 16,
+  "confidence": "medium",
+  "reasoning": "Pesarattu served with upma combines protein-rich green gram crepes with semolina for a moderate calorie count.",
+  "source": "llm"
+ },
+ "[\"sprouts chaat\",\"green bowl kitchen\",\"\"]": {
+  "calories_min": 150,
+  "calories_max": 250,
+  "protein_min_g": 6,
+  "protein_max_g": 12,
+  "confidence": "medium",
+  "reasoning": "Sprouts chaat is a light and protein-rich snack made with sprouted legumes, vegetables, and light dressing.",
+  "source": "llm"
+ },
+ "[\"egg bhurji with 2 pav\",\"egg story\",\"\"]": {
+  "calories_min": 350,
+  "calories_max": 500,
+  "protein_min_g": 14,
+  "protein_max_g": 20,
+  "confidence": "medium",
+  "reasoning": "Standard spiced scrambled eggs paired with two buttery bread rolls typically yield this moderate calorie and protein range.",
+  "source": "llm"
+ },
+ "[\"chicken 65\",\"hyderabad biryani point\",\"\"]": {
+  "calories_min": 350,
+  "calories_max": 500,
+  "protein_min_g": 20,
+  "protein_max_g": 30,
+  "confidence": "medium",
+  "reasoning": "Standard restaurant portion of deep-fried spiced chicken.",
+  "source": "llm"
+ },
+ "[\"grilled chicken salad\",\"green bowl kitchen\",\"\"]": {
+  "calories_min": 300,
+  "calories_max": 450,
+  "protein_min_g": 25,
+  "protein_max_g": 35,
+  "confidence": "medium",
+  "reasoning": "Standard grilled chicken salad with lean protein and vegetables.",
+  "source": "llm"
+ }
+}

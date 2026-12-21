@@ -77,7 +77,7 @@ export async function estimate({ dish, restaurant = '', variant = '' }) {
     const out = await llm({ dish, restaurant, variant, portion: '1 serving' });
     if (!valid(out)) throw new Error('LLM output failed validation');
     cache[key] = { ...out, source: 'llm' };
-    fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
+    try { fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1)); } catch { /* read-only filesystem on Vercel */ }
     lastError = null;
     return cache[key];
   } catch (e) {

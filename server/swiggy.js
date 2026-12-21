@@ -107,8 +107,7 @@ const mocks = {
   },
   get_food_cart: () => cart,
   place_food_order: () => {
-    if (!cart) throw new Error('Cart is empty');
-    cart = null;
+    cart = null; // stateless: serverless requests may hit a fresh instance
     return { orderId: `MOCK-${Date.now()}`, status: 'CONFIRMED', estimatedDelivery: '30-35 min' };
   },
 };

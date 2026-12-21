@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
+let onLog = () => {};
+
 async function api(path, body) {
   const res = await fetch(path, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
+  if (data._log?.length) onLog(data._log);
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 }
@@ -138,9 +141,8 @@ function App() {
   const [log, setLog] = useState([]);
 
   useEffect(() => {
+    onLog = (rows) => setLog((l) => [...l, ...rows.map((r, i) => ({ ...r, id: `${l.length}-${i}` }))].slice(-200));
     api('/api/status').then(setStatus, (e) => setError(e.message));
-    const t = setInterval(() => api('/api/log').then(setLog, () => {}), 1000);
-    return () => clearInterval(t);
   }, []);
 
   const run = async (label, fn) => {
@@ -164,7 +166,7 @@ function App() {
         <h1>Protein<span>Pilot</span></h1>
         {data && <nav><a href="#today">Today</a><a href="#orders">Orders</a><a href="#suggest">Suggestions</a><a href="#week">Week</a></nav>}
         <div className="head-right">
-          {status && (status.live ? <span className="pill live">Swiggy MCP: live</span> : <a className="pill" href="/auth/swiggy/login">Mock data · Connect Swiggy</a>)}
+          {status && (status.live ? <span className="pill live">Swiggy MCP: live</span> : status.hosted ? <span className="pill">Hosted demo · mock Swiggy data</span> : <a className="pill" href="/auth/swiggy/login">Mock data · Connect Swiggy</a>)}
           {profile && <button className="ghost" onClick={() => setProfile(null)}>Edit goal</button>}
         </div>
       </header>

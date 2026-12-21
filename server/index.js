@@ -10,7 +10,17 @@ const app = express();
 app.use(express.json({ limit: '20kb' }));
 
 // Local-only app holding a Swiggy session: refuse other Host headers (DNS rebinding).
-app.use((req, res, next) => (['localhost', '127.0.0.1'].includes(req.hostname) ? next() : res.status(403).end()));
+// On Vercel it is a public demo: mock data only, no Swiggy session on the server.
+const HOSTED = Boolean(process.env.VERCEL);
+if (!HOSTED) app.use((req, res, next) => (['localhost', '127.0.0.1'].includes(req.hostname) ? next() : res.status(403).end()));
+
+// Serverless calls can land on different instances, so each response carries its own MCP log lines.
+app.use('/api', (req, res, next) => {
+  const start = swiggy.log.length;
+  const json = res.json.bind(res);
+  res.json = (body) => json({ ...body, _log: swiggy.log.slice(start) });
+  next();
+});
 
 const bad = (msg) => Object.assign(new Error(msg), { status: 400 });
 function profileFrom(src) {
@@ -61,8 +71,7 @@ function today(orders, goal) {
   };
 }
 
-app.get('/api/status', (req, res) => res.json({ live: swiggy.isLive(), tools: swiggy.liveTools.map((t) => t.name), llmError: est.lastError, persona }));
-app.get('/api/log', (req, res) => res.json(swiggy.log));
+app.get('/api/status', (req, res) => res.json({ hosted: HOSTED, live: swiggy.isLive(), tools: swiggy.liveTools.map((t) => t.name), llmError: est.lastError, persona }));
 
 app.post('/api/dashboard', async (req, res) => {
   const profile = profileFrom(req.body);
@@ -127,6 +136,7 @@ app.post('/api/order', async (req, res) => {
   res.json(await swiggy.callTool('place_food_order', { addressId, paymentMethod: 'Cash' }));
 });
 
+app.use('/auth', (req, res, next) => (HOSTED ? res.status(403).send('Swiggy login is disabled on the hosted demo. Run locally.') : next()));
 app.get('/auth/swiggy/login', async (req, res) => res.redirect((await swiggy.startLogin()) || '/'));
 app.get('/auth/swiggy/callback', async (req, res) => {
   await swiggy.finishLogin(String(req.query.code || ''), String(req.query.state || ''));
@@ -136,4 +146,6 @@ app.get('/auth/swiggy/callback', async (req, res) => {
 app.use(express.static(fileURLToPath(new URL('../dist', import.meta.url))));
 app.use((err, req, res, next) => res.status(err.status || 502).json({ error: err.message }));
 
-app.listen(PORT, '127.0.0.1', () => console.log(`ProteinPilot on http://localhost:${PORT}`));
+if (!HOSTED) app.listen(PORT, '127.0.0.1', () => console.log(`ProteinPilot on http://localhost:${PORT}`));
+
+export default app;
